@@ -183,6 +183,8 @@ textarea{min-height:120px;resize:vertical}
 .cf .btn{background:var(--acc);border-color:var(--acc);color:var(--ink);justify-self:start}
 .sent{font-size:13.5px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.12)}
 .sent[hidden]{display:none}
+.cf .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.cf .btn:disabled{opacity:.6;cursor:wait}
 
 /* progetti */
 .grid{display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));gap:clamp(16px,2vw,28px)}
@@ -449,14 +451,25 @@ $$('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 document.addEventListener('click',e=>{const f=e.target.closest('figure[data-lb]');if(f)openLb(+f.dataset.lb)});
 
 /* ---------- contatti, modulo, banda finale ---------- */
-function formHTML(p){return `<form class="cf" novalidate data-cf><label for="${p}N">Nome e cognome<input id="${p}N" autocomplete="name" required></label><label for="${p}E">La tua email<input id="${p}E" type="email" autocomplete="email" required></label><label for="${p}M">Messaggio<textarea id="${p}M" required placeholder="Di cosa hai bisogno? Uno spazio, una tempistica, un'idea…"></textarea></label><button class="btn" type="submit">Invia la richiesta</button><p class="sent" hidden></p></form>`}
+function formHTML(p){return `<form class="cf" novalidate data-cf><label for="${p}N">Nome e cognome<input id="${p}N" autocomplete="name" required></label><label for="${p}E">La tua email<input id="${p}E" type="email" autocomplete="email" required></label><label for="${p}M">Messaggio<textarea id="${p}M" required placeholder="Di cosa hai bisogno? Uno spazio, una tempistica, un'idea…"></textarea></label><input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn" type="submit">Invia la richiesta</button><p class="sent" hidden></p></form>`}
 $$('[data-form]').forEach(el=>el.innerHTML=formHTML(el.dataset.form));
-document.addEventListener('submit',e=>{
+document.addEventListener('submit',async e=>{
  const f=e.target.closest('[data-cf]');if(!f)return;e.preventDefault();
- const [n,m,msg]=[...f.querySelectorAll('input,textarea')].map(x=>x.value.trim());const out=f.querySelector('.sent');out.hidden=false;
+ const p=f.querySelector('input').id.slice(0,-1),v=k=>f.querySelector('#'+p+k).value.trim();
+ const n=v('N'),m=v('E'),msg=v('M'),out=f.querySelector('.sent'),btn=f.querySelector('button[type=submit]');out.hidden=false;
+ if(f.querySelector('.hp').value)return;
  if(!n||!m||!msg){out.textContent='Compila nome, email e messaggio.';return}
- const href=`mailto:${S.contacts.email}?subject=${encodeURIComponent('Richiesta informazioni dal sito – '+n)}&body=${encodeURIComponent(msg+'\n\n'+n+'\n'+m)}`;
- out.innerHTML=`Messaggio pronto: <a href="${esc(href)}" style="color:inherit;font-weight:500">aprilo nella tua app di posta per inviarlo</a>. Se non si apre, scrivi a <b>${esc(S.contacts.email)}</b>.`;
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){out.textContent='Controlla l’indirizzo email.';return}
+ btn.disabled=true;btn.textContent='Invio in corso…';out.textContent='';out.hidden=true;
+ try{
+  const r=await fetch('https://formsubmit.co/ajax/'+S.contacts.email,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+   body:JSON.stringify({Nome:n,Email:m,Messaggio:msg,_replyto:m,_subject:'Nuova richiesta dal sito – '+n,_template:'table',_captcha:'false'})});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok||String(d.success)!=='true')throw new Error(d.message||'errore');
+  f.reset();out.hidden=false;out.textContent='Grazie, messaggio inviato! Ti risponderò al più presto.';
+ }catch(err){
+  out.hidden=false;out.innerHTML=`Non è stato possibile inviare il messaggio. Riprova tra poco oppure scrivi direttamente a <a href="mailto:${esc(S.contacts.email)}" style="color:inherit;font-weight:500">${esc(S.contacts.email)}</a>.`;
+ }finally{btn.disabled=false;btn.textContent='Invia la richiesta'}
 });
 function renderContacts(){
  const c=S.contacts;
