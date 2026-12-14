@@ -150,10 +150,13 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .cg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start;padding:clamp(24px,4vw,56px)}
 .mail{display:inline-block;font-family:var(--fh);font-weight:300;font-size:clamp(18px,1.8vw,24px);letter-spacing:-.02em;text-decoration:none;margin:24px 0;overflow-wrap:anywhere;background:linear-gradient(var(--acc),var(--acc)) 0 100%/0 2px no-repeat;transition:background-size .6s var(--ease)}
 .mail:hover{background-size:100% 2px}
-.cl{list-style:none;margin:0;padding:0}
-.cl li{display:grid;grid-template-columns:100px minmax(0,1fr);gap:12px;padding:10px 0;font-size:13.5px;border-top:1px solid rgba(255,255,255,.16)}
-.cl li span:first-child{opacity:.6}
-.cl a{text-decoration:none;overflow-wrap:anywhere}.cl a:hover{text-decoration:underline}
+.cbox{margin-top:clamp(16px,2vw,24px);padding:clamp(22px,3vw,40px)}
+.cl{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.cl a,.cl div{display:flex;align-items:center;gap:14px;padding:12px;border-radius:calc(var(--r) - 6px);text-decoration:none;font-size:14px;overflow-wrap:anywhere;transition:background .3s}
+.cl a:hover{background:rgba(255,255,255,.55)}
+.cl i{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#f4f3ef;font-style:normal}
+.cl i svg{width:19px;height:19px}
+.cl i b{font:600 15px/1 var(--fb);letter-spacing:-.03em}
 form.cf{display:grid;gap:14px}
 label{display:grid;gap:6px;font-size:12.5px;font-weight:400;letter-spacing:.02em}
 input,select,textarea{font-size:16px;font-weight:300;min-height:44px;padding:10px 14px;border-radius:14px;border:1px solid var(--gb);background:rgba(255,255,255,.75);color:var(--ink);width:100%}
@@ -242,7 +245,7 @@ dialog[open]{animation:pop .5s var(--ease)}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.5s}
 @media(max-width:900px){.cg,.ph1,.skg{grid-template-columns:minmax(0,1fr)}.cover{position:static}.cards{grid-auto-columns:60%}}
 @media(max-width:640px){.ab{grid-template-columns:minmax(0,1fr)}.pic{aspect-ratio:1}}
-@media(max-width:600px){.grid,.gal{grid-template-columns:minmax(0,1fr)}.cl li{grid-template-columns:minmax(0,1fr);gap:0}dl.dt{grid-template-columns:minmax(0,1fr)}dl.dt dt{border:0;padding-bottom:0}.strip{grid-auto-columns:70%}}
+@media(max-width:600px){.grid,.gal{grid-template-columns:minmax(0,1fr)}dl.dt{grid-template-columns:minmax(0,1fr)}dl.dt dt{border:0;padding-bottom:0}.strip{grid-auto-columns:70%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -320,8 +323,12 @@ dialog[open]{animation:pop .5s var(--ease)}
 
  <section class="view band" id="v-contatti" data-view="contatti" hidden>
   <div class="wrap g dk cg">
-   <div><span class="pill sg">Contatti</span><h1 style="margin-top:16px">Parliamo del tuo progetto</h1><a class="mail" data-mail href="#"></a><ul class="cl" id="cList"></ul></div>
+   <div><h1>Parliamo del tuo progetto</h1><p class="lead" style="margin-top:16px">Raccontami il tuo spazio, un'idea o una collaborazione: lasciami un messaggio e ti rispondo al più presto.</p></div>
    <div id="contatti-modulo" data-form="c"></div>
+  </div>
+  <div class="wrap g cbox" id="contatti-recapiti">
+   <span class="pill sg">Contatti</span>
+   <ul class="cl" id="cList"></ul>
   </div>
  </section>
 </main>
@@ -440,8 +447,13 @@ function renderContacts(){
  const c=S.contacts;
  $$('[data-mail]').forEach(m=>{m.textContent=c.email;m.href='mailto:'+c.email});
  const ig=c.instagram?String(c.instagram).replace(/^.*instagram\.com\/|^@|\/$/g,''):'';
- const rows=[['Email',c.email,'mailto:'+c.email],['Città',c.city,''],['LinkedIn',okUrl(c.linkedin)&&'alessiagiarratana',okUrl(c.linkedin)],['Behance',okUrl(c.behance)&&'Profilo Behance',okUrl(c.behance)],['Instagram',ig&&'@'+ig,ig&&'https://instagram.com/'+ig]].filter(r=>r[1]);
- $('#cList').innerHTML=rows.map(([k,v,h])=>`<li><span>${k}</span><span>${h?`<a href="${esc(h)}"${/^https/.test(h)?' target="_blank" rel="noopener"':''}>${esc(v)}</a>`:esc(v)}</span></li>`).join('');
+ const sv=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+ const rows=[[sv('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'),'Email',c.email,'mailto:'+c.email],
+  [sv('<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>'),'Città',c.city,''],
+  ['<b>Bē</b>','Behance',okUrl(c.behance)&&'Profilo Behance',okUrl(c.behance)],
+  ['<b>in</b>','LinkedIn',okUrl(c.linkedin)&&'Profilo LinkedIn',okUrl(c.linkedin)],
+  ['<b>@</b>','Instagram',ig&&'@'+ig,ig&&'https://instagram.com/'+ig]].filter(r=>r[2]);
+ $('#cList').innerHTML=rows.map(([ic,k,v,h])=>`<li>${h?`<a href="${esc(h)}"${/^https/.test(h)?' target="_blank" rel="noopener"':''} aria-label="${k}: ${esc(v)}">`:`<div aria-label="${k}: ${esc(v)}">`}<i title="${k}">${ic}</i><span>${esc(v)}</span>${h?'</a>':'</div>'}</li>`).join('');
 }
 function renderLegal(){
  const l=S.legal,m=S.contacts.email;
