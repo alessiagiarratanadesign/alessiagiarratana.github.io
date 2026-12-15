@@ -28,8 +28,8 @@ p{margin:0}a{color:inherit}img{max-width:100%;display:block}
 button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .band{padding-block:clamp(40px,6vw,96px);}
-#v-about .band:not(.hero){padding-block:clamp(20px,3vw,44px)}
-#v-about .band.hero{padding-bottom:clamp(8px,1.5vw,20px)}
+#v-home .band:not(.hero){padding-block:clamp(20px,3vw,44px)}
+#v-home .band.hero{padding-bottom:clamp(8px,1.5vw,20px)}
 .band{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
 .lead{font-size:15px;max-width:60ch;color:var(--mute)}
@@ -110,6 +110,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 @media(max-width:860px){.shot{width:100%}.cards{position:static;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:-80px;padding:0 4% 10px}.ac{scroll-snap-align:center;min-height:180px}.ac:nth-child(2),.ac:nth-child(3){transform:none}.under{margin-top:36px}.under .lead{text-align:left}}
 
 /* about */
+#v-about{padding-top:clamp(24px,4vw,56px)}
 .ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:center;max-width:1180px}
 .abt{display:grid;gap:18px;max-width:46ch;justify-self:start}
 .abt p{font-size:15px;line-height:1.85}
@@ -272,14 +273,14 @@ dialog[open]{animation:pop .5s var(--ease)}
 <body>
 <header class="top" id="top">
  <div><span class="cap"><button class="dots" id="dots" type="button" aria-expanded="false" aria-controls="menu" aria-label="Apri il menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="19" r="2.2"/></svg>Menu</button><a href="#progetti">Progetti</a></span></div>
- <a class="brand" href="#about" aria-label="Alessia Giarratana, torna all'inizio"><img data-logo src="img/logo.png" alt="Alessia Giarratana"></a>
- <div class="end"><a class="btn ghost sm" href="#about-scrivimi"><i>✉</i><span>Scrivimi</span></a></div>
+ <a class="brand" href="#home" aria-label="Alessia Giarratana, torna all'inizio"><img data-logo src="img/logo.png" alt="Alessia Giarratana"></a>
+ <div class="end"><a class="btn ghost sm" href="#scrivimi"><i>✉</i><span>Scrivimi</span></a></div>
 </header>
 <div class="veil" id="veil"></div>
 <nav class="menu g" id="menu" aria-label="Menu del sito"></nav>
 
 <main>
- <section class="view" id="v-about" data-view="about">
+ <section class="view" id="v-home" data-view="home">
   <div class="band hero">
    <h1 class="logo"><img data-logo src="img/logo.png" alt="Alessia Giarratana"></h1>
    <div class="stage">
@@ -287,29 +288,20 @@ dialog[open]{animation:pop .5s var(--ease)}
     <div class="cards" id="acards"></div>
    </div>
    <div class="under">
-    <div class="acts"><a class="round g" href="#about-chi" aria-label="Scopri chi sono">↓</a><span>Scopri chi sono</span></div>
+    <div class="acts"><a class="round g" href="#panoramica" aria-label="Scopri i progetti">↓</a><span>Scopri i progetti</span></div>
     <p class="lead">Progetto interni residenziali e ricettivi, scenografie e allestimenti museali: spazi caldi e materici, dal concept al render.</p>
    </div>
   </div>
 
-  <div class="band" id="about-chi">
-   <div class="wrap ab">
-    <div class="pw"><div class="pic" id="pic"></div><h2>About me</h2></div>
-    <div class="abt">
-     <p>Sono una studentessa al secondo anno della laurea magistrale in Design, laureata in Disegno Industriale all'Università degli Studi di Palermo. Sono una persona appassionata e creativa, sempre desiderosa di fare esperienza e di imparare nel campo dell'interior design e del product design.</p>
-     <p>Nei miei progetti cerco un'estetica calda e materica: legno, pietra, fibre naturali e luce diventano il racconto di chi vive lo spazio. Dalla casa privata al B&amp;B, fino all'allestimento di mostre e scenografie, seguo il progetto dal concept e dal moodboard fino alle piante e ai render.</p>
-    </div>
-   </div>
-  </div>
 
-  <div class="band" id="about-panoramica">
+  <div class="band" id="panoramica">
    <div class="wrap">
     <div class="sh"><h2>I miei progetti</h2><a class="btn ghost sm" href="#fuori-brief">Vedi tutti →</a></div>
     <div class="strip" id="strip"></div>
    </div>
   </div>
 
-  <div class="band" id="about-competenze">
+  <div class="band" id="competenze">
    <div class="sk g">
     <h2>Competenze</h2>
     <div class="skg">
@@ -320,12 +312,22 @@ dialog[open]{animation:pop .5s var(--ease)}
    </div>
   </div>
 
-  <div class="band" id="about-scrivimi">
+  <div class="band" id="scrivimi">
    <div class="wrap g dk cg">
     <div><span class="pill sg">Scrivimi</span><h2 style="margin-top:16px">Hai un progetto in mente?</h2><p class="lead" style="margin-top:16px">Raccontami il tuo spazio, un'idea o una collaborazione: lasciami un messaggio con i tuoi recapiti e ti rispondo al più presto.</p><a class="mail" data-mail href="#"></a></div>
     <div data-form="a"></div>
    </div>
   </div>
+ </section>
+
+ <section class="view band" id="v-about" data-view="about" hidden>
+   <div class="wrap ab">
+    <div class="pw"><div class="pic" id="pic"></div><h2>About me</h2></div>
+    <div class="abt">
+     <p>Sono una studentessa al secondo anno della laurea magistrale in Design, laureata in Disegno Industriale all'Università degli Studi di Palermo. Sono una persona appassionata e creativa, sempre desiderosa di fare esperienza e di imparare nel campo dell'interior design e del product design.</p>
+     <p>Nei miei progetti cerco un'estetica calda e materica: legno, pietra, fibre naturali e luce diventano il racconto di chi vive lo spazio. Dalla casa privata al B&amp;B, fino all'allestimento di mostre e scenografie, seguo il progetto dal concept e dal moodboard fino alle piante e ai render.</p>
+    </div>
+   </div>
  </section>
 
  <section class="view band" id="v-progetti" data-view="progetti" hidden>
@@ -373,7 +375,7 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const okSrc=s=>/^(img\/[\w.-]+|data:image\/)/.test(String(s||''))?s:'';
 const okUrl=s=>/^https?:\/\//.test(String(s||''))?s:'';
-let R={v:'about'};
+let R={v:'home'};
 const fx=fn=>(document.startViewTransition&&!RM.matches)?document.startViewTransition(fn):fn();
 const areaOf=id=>S.areas.find(a=>a.id===id);
 const projs=a=>S.projects.filter(p=>a==='fuori-brief'?p.area==='fuori-brief':p.area!=='fuori-brief'&&(!a||a==='all'||p.area===a));
@@ -403,6 +405,8 @@ $('#menu').addEventListener('click',e=>{const a=e.target.closest('a');if(a){setM
 const ICO=['<path d="M18 4h12v14h14v12H30v14H18V30H4V18h14z"/>','<path fill-rule="evenodd" d="M16 4h16l12 12v16L32 44H16L4 32V16zm4 10-6 6v8l6 6h8l6-6v-8l-6-6z"/>','<path d="m8 4 16 14L40 4l4 4-14 16 14 16-4 4-16-14L8 44l-4-4 14-16L4 8z"/>','<path d="M24 4a20 20 0 1 0 0 40 20 20 0 0 0 0-40zm0 10a10 10 0 1 1 0 20 10 10 0 0 1 0-20z"/>'];
 function renderAbout(){
  $('#pic').innerHTML=(okSrc(S.portrait)?`<img src="${esc(S.portrait)}" alt="Alessia Giarratana mentre cammina, in movimento">`:'');
+}
+function renderHome(){
   $('#strip').innerHTML=S.projects.map(p=>`<a class="tile g" href="#progetto-${esc(p.id)}"><div class="im">${imgTag(p)}<span class="pill">${esc(catOf(p))}</span></div><b>${esc(p.title)}</b><span class="k">${esc(p.kind||'')}</span></a>`).join('');
  $('#slides').innerHTML=(S.heroImgs||[]).filter(okSrc).map((s,i)=>`<img src="${esc(s)}" alt=""${i?' loading="lazy"':' class="on"'}>`).join('');
  $('#acards').innerHTML=S.areas.slice(0,4).map((a,i)=>`<a class="ac g" style="--i:${i}" href="#progetti-${esc(a.id)}"><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">${ICO[i%4]}</svg><b>${esc(a.name)}</b></a>`).join('');
@@ -503,11 +507,14 @@ function parse(h){
  if(h==='fuori-brief')return{v:'progetti',area:'fuori-brief'};
  if(h.startsWith('progetti-'))return{v:'progetti',area:h.slice(9)};
  if(h==='contatti'||h.startsWith('contatti-'))return{v:'contatti',anchor:h==='contatti'?null:h};
- if(h==='dati')return{v:R.v||'about',id:R.id,area:R.area,anchor:'dati'};
- return{v:'about',anchor:h&&h!=='about'?h:null};
+ if(h==='dati')return{v:R.v||'home',id:R.id,area:R.area,anchor:'dati'};
+ if(h==='about'||h==='about-chi')return{v:'about'};
+ if(h.startsWith('about-'))h=h.slice(6);
+ return{v:'home',anchor:h&&h!=='home'&&document.getElementById(h)?h:null};
 }
 function draw(){
- $$('.view').forEach(s=>s.hidden=s.dataset.view!==R.v);document.body.classList.toggle('inner',R.v!=='about');
+ $$('.view').forEach(s=>s.hidden=s.dataset.view!==R.v);document.body.classList.toggle('inner',R.v!=='home');
+ if(R.v==='home')renderHome();
  if(R.v==='about')renderAbout();
  if(R.v==='progetti')renderList(R.area);
  if(R.v==='progetto')renderProject(R.id);
