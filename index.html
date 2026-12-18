@@ -348,7 +348,6 @@ dialog[open]{animation:pop .5s var(--ease)}
 .skb .skg{grid-template-columns:minmax(0,1.15fr) minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,4vw,64px)}
 .skb .skg>div{border-top:0;padding-top:0}
 .skb h4{font-family:inherit;font-size:clamp(24px,2.3vw,34px);font-weight:600;letter-spacing:-.045em;text-transform:none;color:#fff;margin:0 0 clamp(20px,2.4vw,32px);line-height:1.05}
-.skb .swi b{background:#fff;color:#ed6a8d}
 .skb .chips{gap:10px 12px}
 .skb .chips.lt span{background:transparent;color:#fff;border:1.5px solid #881722;border-radius:10px;padding:7px 14px;font-size:clamp(14px,1.1vw,16px)}
 .skb .lang{gap:clamp(16px,1.8vw,24px)}
@@ -499,7 +498,7 @@ const ICO=['<path d="M18 4h12v14h14v12H30v14H18V30H4V18h14z"/>','<path fill-rule
 function renderAbout(){
  $('#pic').innerHTML=(okSrc(S.portrait)?`<img src="${esc(S.portrait)}" alt="Alessia Giarratana mentre cammina, in movimento">`:'');
  const SWI={'autocad':'autocad','3ds max':'3dsmax','rhino':'rhino','illustrator':'illustrator','photoshop':'photoshop','indesign':'indesign','premiere':'premiere','procreate':'procreate','canva':'canva','sketchup':'sketchup','homestyler':'homestyler'},SWT={'sketchup':'Su','blender':'Bl','homestyler':'Hs'};
- $('#soft').innerHTML=S.software.map(s=>{const k=String(s).toLowerCase(),f=SWI[k];return `<span data-n="${esc(s)}">${f?`<img src="img/sw/w/${f}.png" alt="${esc(s)}" loading="lazy">`:`<b role="img" aria-label="${esc(s)}">${esc(SWT[k]||String(s).slice(0,2))}</b>`}</span>`}).join('');
+ $('#soft').innerHTML=S.software.map(s=>{const k=String(s).toLowerCase(),f=SWI[k];return `<span data-n="${esc(s)}">${f?`<img src="img/sw/${f}.png" alt="${esc(s)}" loading="lazy">`:`<b role="img" aria-label="${esc(s)}">${esc(SWT[k]||String(s).slice(0,2))}</b>`}</span>`}).join('');
  $('#skills').innerHTML=S.skills.map(s=>`<span>${esc(s)}</span>`).join('');
  $('#langs').innerHTML=S.langs.map(([l,lv])=>`<div><span>${esc(l)}</span><strong>${esc(lv)}</strong></div>`).join('');
 }
