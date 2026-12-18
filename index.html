@@ -283,18 +283,26 @@ dl.dt dt{font-size:12.5px;color:var(--mute)}
 .pn b{font-family:var(--fh);font-weight:400;font-size:18px;letter-spacing:-.02em}
 
 /* banda dati */
-.legal{color:#f4f3ef;font-size:13px;padding-top:0}
-.legal .wrap{padding:clamp(26px,4vw,48px)}
-.legal .lgn{width:min(210px,60%);margin-bottom:24px}
-.legal .lgn img{filter:invert(1) brightness(1.6);width:100%;height:auto}
-.legal .lg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,max-content));gap:18px 32px;padding-bottom:26px;border-bottom:1px solid rgba(255,255,255,.14);margin:0}
-.legal dt{color:rgba(244,243,239,.55);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase}
-.legal dd{margin:2px 0 0;overflow-wrap:anywhere}
-.legal .na{font-style:italic;color:rgba(244,243,239,.45)}
-.legal .fb{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:22px}
+.legal{color:var(--ink);font-size:13px;padding-top:clamp(24px,4vw,56px)}
+.ft{padding-inline:0}
+.ftr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid rgba(29,29,27,.25);border-bottom:1px solid rgba(29,29,27,.25)}
+.ftc{padding:clamp(18px,2vw,28px) clamp(4px,1vw,12px) clamp(18px,2vw,28px) 0;display:grid;gap:4px;align-content:center}
+.ftl{margin:0;font-size:clamp(17px,1.5vw,21px);letter-spacing:-.02em}
+.ftm{font-size:clamp(17px,1.5vw,21px);letter-spacing:-.02em;text-decoration:none;width:max-content;max-width:100%;overflow-wrap:anywhere}
+.ftm:hover{text-decoration:underline;text-underline-offset:4px}
+.ftcity{margin:6px 0 0;color:var(--mute);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.fts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.fts li{border-left:1px solid rgba(29,29,27,.25)}
+.fts a{display:grid;place-items:center;height:100%;min-height:110px;color:var(--ink);text-decoration:none;transition:background .35s}
+.fts a:hover{background:rgba(255,255,255,.35)}
+.fts svg{width:clamp(36px,3.6vw,52px);height:clamp(36px,3.6vw,52px)}
+.fts .be{font:700 clamp(34px,3.4vw,50px)/1 var(--fb);letter-spacing:-.04em}
+.ftlogo{margin:0;padding:clamp(28px,4vw,56px) 0 clamp(20px,3vw,40px);border-bottom:1px solid rgba(29,29,27,.25)}
+.ftlogo img{width:100%;height:auto;display:block}
+.legal .fb{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:18px 0 8px;color:var(--mute)}
 .legal a{color:inherit}
-.legal .soc{display:flex;flex-wrap:wrap;gap:6px 18px}
 .legal .fb nav{display:flex;flex-wrap:wrap;gap:16px}
+@media(max-width:700px){.ftr{grid-template-columns:minmax(0,1fr)}.fts{border-top:1px solid rgba(29,29,27,.25)}.fts li:first-child{border-left:0}.fts a{min-height:84px}}
 
 /* dialoghi */
 dialog{border:0;padding:0;border-radius:var(--r);background:rgba(244,243,239,.92);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);color:var(--ink);width:min(980px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}
@@ -408,10 +416,13 @@ dialog[open]{animation:pop .5s var(--ease)}
 </main>
 
 <footer class="legal band" id="dati">
- <div class="wrap g dk">
-  <p class="lgn"><img data-logo src="img/logo.png" alt="Alessia Giarratana"></p>
-  <dl class="lg" id="lg"></dl>
-  <div class="fb"><span>© <span id="yr">2026</span> <span>Alessia Giarratana · Tutti i diritti riservati</span></span><nav id="lgLinks"></nav></div>
+ <div class="wrap ft">
+  <div class="ftr">
+   <div class="ftc"><p class="ftl">Contattami:</p><a class="ftm" id="ftMail" href="#"></a><p class="ftcity" id="ftCity"></p></div>
+   <ul class="fts" id="ftSoc"></ul>
+  </div>
+  <p class="ftlogo"><img data-logo src="img/logo.png" alt="Alessia Giarratana"></p>
+  <div class="fb"><span>© <span id="yr">2026</span> Alessia Giarratana · Tutti i diritti riservati</span><nav id="lgLinks"></nav></div>
  </div>
 </footer>
 
@@ -546,8 +557,12 @@ function renderContacts(){
 }
 function renderLegal(){
  const l=S.legal,m=S.contacts.email;
- const c=S.contacts,soc=[['Behance',c.behance],['LinkedIn',c.linkedin],['TikTok',c.tiktok],['Instagram',c.instagram]].filter(x=>okUrl(x[1]));
- $('#lg').innerHTML=`<div><dt>PEC</dt><dd${l.pec?'':' class="na"'}>${esc(l.pec||'da inserire')}</dd></div><div><dt>Mail</dt><dd><a href="mailto:${esc(m)}">${esc(m)}</a></dd></div>${c.city?`<div><dt>Città</dt><dd>${esc(c.city)}</dd></div>`:''}${soc.length?`<div><dt>Social</dt><dd class="soc">${soc.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`).join('')}</dd></div>`:''}`;
+ const c=S.contacts;
+ $('#ftMail').href='mailto:'+m;$('#ftMail').textContent=m;$('#ftCity').textContent=c.city||'';
+ const SI={TikTok:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.4 2.3 1.8 3.8 4.1 4v3.1c-1.5.1-2.9-.4-4.1-1.2v6.4c0 3.7-3 6.2-6.4 5.6-2.3-.4-4.1-2.3-4.3-4.6-.3-3.3 2.5-6 5.8-5.6v3.2c-1.5-.3-2.8.9-2.7 2.3.1 1.2 1.1 2.1 2.3 2.1 1.3 0 2.3-1 2.3-2.4V3z"/></svg>',
+  LinkedIn:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>',
+  Behance:'<span class="be" aria-hidden="true">Bē</span>'};
+ $('#ftSoc').innerHTML=[['TikTok',c.tiktok],['LinkedIn',c.linkedin],['Behance',c.behance]].filter(x=>okUrl(x[1])).map(([n,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener" aria-label="${n}">${SI[n]}</a></li>`).join('');
  $('#lgLinks').innerHTML=[['Privacy policy',l.privacy],['Cookie policy',l.cookie]].filter(([n,u])=>okUrl(u)).map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`).join('');
 }
 
