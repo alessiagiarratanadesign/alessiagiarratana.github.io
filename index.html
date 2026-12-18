@@ -488,7 +488,7 @@ function updateNav(){
 const ICO=['<path d="M18 4h12v14h14v12H30v14H18V30H4V18h14z"/>','<path fill-rule="evenodd" d="M16 4h16l12 12v16L32 44H16L4 32V16zm4 10-6 6v8l6 6h8l6-6v-8l-6-6z"/>','<path d="m8 4 16 14L40 4l4 4-14 16 14 16-4 4-16-14L8 44l-4-4 14-16L4 8z"/>','<path d="M24 4a20 20 0 1 0 0 40 20 20 0 0 0 0-40zm0 10a10 10 0 1 1 0 20 10 10 0 0 1 0-20z"/>'];
 function renderAbout(){
  $('#pic').innerHTML=(okSrc(S.portrait)?`<img src="${esc(S.portrait)}" alt="Alessia Giarratana mentre cammina, in movimento">`:'');
- const SWI={'autocad':'autocad','3ds max':'3dsmax','rhino':'rhino','illustrator':'illustrator','photoshop':'photoshop','indesign':'indesign','premiere':'premiere','procreate':'procreate','canva':'canva'},SWT={'sketchup':'Su','blender':'Bl','homestyler':'Hs'};
+ const SWI={'autocad':'autocad','3ds max':'3dsmax','rhino':'rhino','illustrator':'illustrator','photoshop':'photoshop','indesign':'indesign','premiere':'premiere','procreate':'procreate','canva':'canva','sketchup':'sketchup','homestyler':'homestyler'},SWT={'sketchup':'Su','blender':'Bl','homestyler':'Hs'};
  $('#soft').innerHTML=S.software.map(s=>{const k=String(s).toLowerCase(),f=SWI[k];return `<span data-n="${esc(s)}">${f?`<img src="img/sw/${f}.png" alt="${esc(s)}" loading="lazy">`:`<b role="img" aria-label="${esc(s)}">${esc(SWT[k]||String(s).slice(0,2))}</b>`}</span>`}).join('');
  $('#skills').innerHTML=S.skills.map(s=>`<span>${esc(s)}</span>`).join('');
  $('#langs').innerHTML=S.langs.map(([l,lv,n])=>`<div><span>${esc(l)}</span><i><b style="width:${Math.max(0,Math.min(100,+n||0))}%"></b></i><small>${esc(lv)}</small></div>`).join('');
