@@ -269,6 +269,13 @@ dl.dt dt{font-size:12.5px;color:var(--mute)}
 .mfa{width:min(82%,360px);height:auto;color:var(--ink);justify-self:start;align-self:center}
 .mft{margin:0;padding:clamp(24px,3.4vw,52px) 0 clamp(24px,3.4vw,52px) clamp(22px,3vw,44px);border-left:1px solid var(--line);font-size:clamp(28px,3.6vw,52px);font-weight:400;letter-spacing:-.035em;line-height:1.1}
 @media(max-width:700px){.mf{grid-template-columns:minmax(0,1fr);gap:18px}.mfa{justify-self:start;width:90px}.mft{border-left:0;padding:0}}
+.srv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,3vw,40px);align-items:start;padding-block:clamp(24px,4vw,56px)}
+.srl{font-size:clamp(18px,1.6vw,22px);font-weight:400;letter-spacing:-.02em;margin:0;padding-top:.5em}
+.srg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,24px) clamp(20px,2.4vw,36px)}
+.srg li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px dashed rgba(29,29,27,.45);font-size:clamp(16px,1.35vw,20px);letter-spacing:-.02em;line-height:1.2}
+.srg svg{width:22px;height:22px;flex:none}
+@media(max-width:1000px){.srg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.srv{grid-template-columns:minmax(0,1fr);gap:8px}.srg{grid-template-columns:minmax(0,1fr)}}
 .pn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:clamp(16px,2vw,28px)}
 .pn a{text-decoration:none;display:grid;gap:2px;padding:20px 24px}
 .pn a:last-child{text-align:right}
@@ -340,6 +347,13 @@ dialog[open]{animation:pop .5s var(--ease)}
    <div class="wrap">
     <div class="sh"><h2>Progetti</h2><a class="more" href="#progetti">Vedi altro <span aria-hidden="true">↗</span></a></div>
     <div class="pgrid" id="strip"></div>
+   </div>
+  </div>
+
+  <div class="band" id="servizi">
+   <div class="wrap srv">
+    <h2 class="srl">I miei servizi:</h2>
+    <ul class="srg"><li><span>Product Design</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></li><li><span>Graphic Design</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></li><li><span>Brand Identity Design</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></li><li><span>Interior Design</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></li><li><span>Mostre e allestimenti</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></li></ul>
    </div>
   </div>
 
