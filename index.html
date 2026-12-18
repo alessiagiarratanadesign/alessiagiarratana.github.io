@@ -319,7 +319,7 @@ dialog[open]{animation:pop .5s var(--ease)}
 
   <div class="band" id="panoramica">
    <div class="wrap">
-    <div class="sh"><h2>Progetti</h2><a class="more" href="#fuori-brief">Vedi altro <span aria-hidden="true">↗</span></a></div>
+    <div class="sh"><h2>Progetti</h2><a class="more" href="#progetti">Vedi altro <span aria-hidden="true">↗</span></a></div>
     <div class="pgrid" id="strip"></div>
    </div>
   </div>
@@ -355,7 +355,7 @@ dialog[open]{animation:pop .5s var(--ease)}
  <section class="view band" id="v-progetti" data-view="progetti" hidden>
   <div class="wrap">
    <div class="g ptop sh"><div><span class="pill sg" id="plKick">Progetti</span><h1 id="plTitle" style="margin-top:16px">Progetti</h1><p class="lead" id="plDesc" style="margin-top:14px"></p></div></div>
-   <div class="grid" id="grid"></div>
+   <div class="pgrid" id="grid" style="margin-top:clamp(20px,2.4vw,32px)"></div>
   </div>
  </section>
 
@@ -400,7 +400,7 @@ const okUrl=s=>/^https?:\/\//.test(String(s||''))?s:'';
 let R={v:'home'};
 const fx=fn=>(document.startViewTransition&&!RM.matches)?document.startViewTransition(fn):fn();
 const areaOf=id=>S.areas.find(a=>a.id===id);
-const projs=a=>S.projects.filter(p=>a==='fuori-brief'?p.area==='fuori-brief':p.area!=='fuori-brief'&&(!a||a==='all'||p.area===a));
+const projs=a=>S.projects.filter(p=>!a||a==='all'||p.area===a);
 const catOf=p=>p.tag||areaOf(p.cat||p.area)?.name||'';
 const img0=p=>okSrc(p.imgs&&p.imgs[0]&&(p.imgs[0].src||p.imgs[0]));
 const imgTag=p=>{const s=img0(p);return s?`<img src="${esc(s)}" alt="${esc(p.title)}" loading="lazy">`:`<div class="ph">${esc((p.title||'?')[0])}</div>`};
@@ -423,19 +423,19 @@ function renderAbout(){
  $('#skills').innerHTML=S.skills.map(s=>`<span>${esc(s)}</span>`).join('');
  $('#langs').innerHTML=S.langs.map(([l,lv,n])=>`<div><span>${esc(l)}</span><i><b style="width:${Math.max(0,Math.min(100,+n||0))}%"></b></i><small>${esc(lv)}</small></div>`).join('');
 }
+const pcTile=p=>`<a class="pc" href="#progetto-${esc(p.id)}" aria-label="${esc(p.title)}, ${esc(catOf(p))}">${p.thumb&&okSrc(p.thumb)?`<img src="${esc(p.thumb)}" alt="${esc(p.title)}" loading="lazy">`:imgTag(p)}<div class="ov"><b>${esc(p.title)}</b><span>${esc(catOf(p))}<i aria-hidden="true">↗</i></span></div></a>`;
 function renderHome(){
- $('#strip').innerHTML=S.projects.slice(0,4).map(p=>`<a class="pc" href="#progetto-${esc(p.id)}" aria-label="${esc(p.title)}, ${esc(catOf(p))}">${p.thumb&&okSrc(p.thumb)?`<img src="${esc(p.thumb)}" alt="${esc(p.title)}" loading="lazy">`:imgTag(p)}<div class="ov"><b>${esc(p.title)}</b><span>${esc(catOf(p))}<i aria-hidden="true">↗</i></span></div></a>`).join('');
+ $('#strip').innerHTML=S.projects.slice(0,4).map(pcTile).join('');
  $('#slides').innerHTML=(S.heroImgs||[]).filter(okSrc).map((s,i)=>`<img src="${esc(s)}" alt=""${i?' loading="lazy"':' class="on"'}>`).join('');
 }
 
 /* ---------- progetti ---------- */
 function renderList(area){
  const a=areaOf(area),list=projs(a?a.id:'all');
- $('#plKick').hidden=area==='fuori-brief';$('#plTitle').style.marginTop=area==='fuori-brief'?'0':'16px';
-  $('#plTitle').textContent=a?a.name:'Tutti i progetti';
- $('#plDesc').textContent=a?a.desc:'Interni residenziali e ricettivi, scenografie e allestimenti museali: per ogni progetto concept, moodboard, piante e render.';
- $('#grid').innerHTML=list.length?list.map((p,i)=>`<a class="card g" style="--i:${i}" href="#progetto-${esc(p.id)}"><div class="im">${imgTag(p)}<span class="pill">${esc(catOf(p))}</span></div><h3>${esc(p.title)}</h3><p>${esc(p.kind||'')}${p.place?' · '+esc(p.place):''}</p></a>`).join('')
- :`<div class="empty">Nuovi progetti in arrivo in questa sezione.</div>`;
+ $('#plKick').hidden=area==='fuori-brief';$('#plKick').style.display=area==='fuori-brief'?'none':'';$('#plTitle').style.marginTop=area==='fuori-brief'?'0':'16px';
+  $('#plTitle').textContent=a?a.name:'Progetti';
+ $('#plDesc').textContent=a?a.desc:'';$('#plDesc').hidden=!a;if(!a){$('#plKick').style.display='none';$('#plTitle').style.marginTop='0'}
+ $('#grid').innerHTML=list.length?list.map(pcTile).join(''):`<div class="empty">Nuovi progetti in arrivo in questa sezione.</div>`;
 }
 let curImgs=[];
 function renderProject(id){
