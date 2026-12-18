@@ -251,12 +251,9 @@ dl.dt dt{font-size:12.5px;color:var(--mute)}
 .pfx{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px 28px;margin:clamp(22px,3vw,36px) 0 0;padding-top:clamp(18px,2vw,24px);border-top:1px solid var(--line)}
 .pfx dt{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
 .pfx dd{margin:0;font-size:14px;line-height:1.5}
-.pst{padding:clamp(10px,1.4vw,18px)}
-.pst>div,.pst figure{margin:0;cursor:zoom-in;display:block}
-.pst img{width:100%;height:auto;display:block}
-.pst figure:first-child img{border-radius:calc(var(--r) - 8px) calc(var(--r) - 8px) 0 0}
-.pst figure:last-child img{border-radius:0 0 calc(var(--r) - 8px) calc(var(--r) - 8px)}
-.pst figure:only-child img{border-radius:calc(var(--r) - 8px)}
+.pst{padding:clamp(10px,1.4vw,18px);display:grid;gap:clamp(10px,1.4vw,18px)}
+.pst figure{margin:0;cursor:zoom-in;display:block}
+.pst img{width:100%;height:auto;display:block;border-radius:calc(var(--r) - 8px)}
 @media(max-width:760px){.phd,.pin{grid-template-columns:minmax(0,1fr)}.phd>div+div{border-left:0;border-top:1px solid var(--line)}.pin{gap:12px}}
 .pn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:clamp(16px,2vw,28px)}
 .pn a{text-decoration:none;display:grid;gap:2px;padding:20px 24px}
