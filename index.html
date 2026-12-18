@@ -261,6 +261,10 @@ dl.dt dt{font-size:12.5px;color:var(--mute)}
 .pls{align-items:end}
 .pls h2{font-size:clamp(30px,3.4vw,46px);letter-spacing:-.035em;line-height:1}
 .pls .lead{margin-top:10px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#v-home .band.hero{padding:6px max(4vw,16px) 0}
+.hero .shot{width:100%;height:calc(100svh - var(--hh) - 18px);min-height:420px;max-height:none;aspect-ratio:auto;margin:0;border-radius:calc(var(--r) + 4px)}
+@media(max-width:640px){.hero .shot{height:calc(78svh - var(--hh));min-height:360px}}
 .pn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:clamp(16px,2vw,28px)}
 .pn a{text-decoration:none;display:grid;gap:2px;padding:20px 24px}
 .pn a:last-child{text-align:right}
@@ -316,11 +320,8 @@ dialog[open]{animation:pop .5s var(--ease)}
 <main>
  <section class="view" id="v-home" data-view="home">
   <div class="band hero">
-   <div class="frame g">
-    <div class="fl"><span>Alessia Giarratana</span><span>Interior · Allestimenti · Grafica</span><span>Palermo</span></div>
-    <h1 class="logo"><img data-logo src="img/logo.png" alt="Alessia Giarratana"></h1>
-    <div class="shot" id="shot"><div id="slides"></div><p class="mwl">Made with <svg viewBox="0 0 24 24" aria-label="amore" role="img"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.9 4.5 6.6 4.5c2.2 0 3.7 1.2 5.4 3.1 1.7-1.9 3.2-3.1 5.4-3.1 3.7 0 5.7 3.9 4.2 7.3C19.5 16.4 12 21 12 21z" fill="currentColor"/></svg></p><a class="btn ghost sm fbtn" href="#panoramica">Vedi i progetti <span aria-hidden="true">↗</span></a></div>
-   </div>
+   <h1 class="vh">Alessia Giarratana, designer a Palermo</h1>
+   <div class="shot" id="shot"><div id="slides"></div><p class="mwl">Made with <svg viewBox="0 0 24 24" aria-label="amore" role="img"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.9 4.5 6.6 4.5c2.2 0 3.7 1.2 5.4 3.1 1.7-1.9 3.2-3.1 5.4-3.1 3.7 0 5.7 3.9 4.2 7.3C19.5 16.4 12 21 12 21z" fill="currentColor"/></svg></p><a class="btn ghost sm fbtn" href="#panoramica">Vedi i progetti <span aria-hidden="true">↗</span></a></div>
   </div>
 
 
