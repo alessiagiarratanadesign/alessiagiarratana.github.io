@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Sito personale di una interior designer in stile contemporaneo chiaro: logotipo al centro, render sfocato come sfondo e card in vetro smerigliato che reagiscono al cursore. Un menu a tre puntini porta a About me, Progetti e Contatti; ogni progetto ha scheda e galleria.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root{--c1:#eeece8;--c2:#1d1d1b;--c3:#881722;color-scheme:light;
 --bg:var(--c1);--ink:var(--c2);--acc:var(--c3);
@@ -344,6 +344,16 @@ dialog[open]{animation:pop .5s var(--ease)}
 @media(max-width:900px){.phw{grid-template-columns:minmax(0,1fr)}.phg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.phg{grid-template-columns:minmax(0,1fr)}}
 #competenze{margin-top:clamp(48px,7vw,104px)}
+.skb{background:#ed6a8d;color:#fff;margin:0 calc(-1*max(4vw,16px));padding:clamp(48px,6vw,96px) max(4vw,16px)}
+.skb .skg{grid-template-columns:minmax(0,1.15fr) minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,4vw,64px)}
+.skb .skg>div{border-top:0;padding-top:0}
+.skb h4{font-family:"Gloock",Georgia,serif;font-size:clamp(28px,2.6vw,40px);font-weight:400;letter-spacing:-.01em;text-transform:none;color:#fff;margin:0 0 clamp(20px,2.4vw,32px);line-height:1}
+.skb .chips{gap:10px 12px}
+.skb .chips.lt span{background:transparent;color:#fff;border:1.5px solid #881722;border-radius:10px;padding:7px 14px;font-size:clamp(14px,1.1vw,16px)}
+.skb .lang{gap:clamp(16px,1.8vw,24px)}
+.skb .lang div{grid-template-columns:minmax(0,1fr) auto;gap:16px;font-size:clamp(15px,1.25vw,19px)}
+.skb .lang strong{font-weight:600}
+@media(max-width:900px){.skb .skg{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -407,9 +417,8 @@ dialog[open]{animation:pop .5s var(--ease)}
    </div>
   </div>
   <div id="competenze" style="margin-top:clamp(48px,7vw,104px)">
-   <div class="sk g">
-    <h2>Competenze</h2>
-    <div class="skg">
+   <div class="skb">
+    <div class="wrap skg">
      <div><h4>Software</h4><div class="swi" id="soft"></div></div>
      <div><h4>Soft skill</h4><div class="chips lt" id="skills"></div></div>
      <div><h4>Lingue</h4><div class="lang" id="langs"></div></div>
@@ -491,7 +500,7 @@ function renderAbout(){
  const SWI={'autocad':'autocad','3ds max':'3dsmax','rhino':'rhino','illustrator':'illustrator','photoshop':'photoshop','indesign':'indesign','premiere':'premiere','procreate':'procreate','canva':'canva','sketchup':'sketchup','homestyler':'homestyler'},SWT={'sketchup':'Su','blender':'Bl','homestyler':'Hs'};
  $('#soft').innerHTML=S.software.map(s=>{const k=String(s).toLowerCase(),f=SWI[k];return `<span data-n="${esc(s)}">${f?`<img src="img/sw/${f}.png" alt="${esc(s)}" loading="lazy">`:`<b role="img" aria-label="${esc(s)}">${esc(SWT[k]||String(s).slice(0,2))}</b>`}</span>`}).join('');
  $('#skills').innerHTML=S.skills.map(s=>`<span>${esc(s)}</span>`).join('');
- $('#langs').innerHTML=S.langs.map(([l,lv,n])=>`<div><span>${esc(l)}</span><i><b style="width:${Math.max(0,Math.min(100,+n||0))}%"></b></i><small>${esc(lv)}</small></div>`).join('');
+ $('#langs').innerHTML=S.langs.map(([l,lv])=>`<div><span>${esc(l)}</span><strong>${esc(lv)}</strong></div>`).join('');
 }
 const pcTile=p=>`<a class="pc" href="#progetto-${esc(p.id)}" aria-label="${esc(p.title)}, ${esc(catOf(p))}">${p.thumb&&okSrc(p.thumb)?`<img src="${esc(p.thumb)}" alt="${esc(p.title)}" loading="lazy">`:imgTag(p)}<div class="ov"><b>${esc(p.title)}</b><span>${esc(catOf(p))}<i aria-hidden="true">↗</i></span></div></a>`;
 function renderHome(){
