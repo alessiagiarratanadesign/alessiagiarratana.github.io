@@ -254,6 +254,11 @@ dl.dt dt{font-size:12.5px;color:var(--mute)}
 .pst figure{margin:0;cursor:zoom-in;display:block}
 .pst img{width:100%;height:auto;display:block;border-radius:calc(var(--r) - 8px)}
 @media(max-width:760px){.phd,.pin{grid-template-columns:minmax(0,1fr)}.phd>div+div{border-left:0;border-top:1px solid var(--line)}.pin{gap:12px}}
+.pst0{padding:clamp(24px,5vw,72px) 0 clamp(56px,8vw,120px)}
+.big{font-size:clamp(38px,6.2vw,92px);font-weight:400;letter-spacing:-.045em;line-height:1.02;margin:0}
+.pls{align-items:end}
+.pls h2{font-size:clamp(30px,3.4vw,46px);letter-spacing:-.035em;line-height:1}
+.pls .lead{margin-top:10px}
 .pn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:clamp(16px,2vw,28px)}
 .pn a{text-decoration:none;display:grid;gap:2px;padding:20px 24px}
 .pn a:last-child{text-align:right}
@@ -354,8 +359,9 @@ dialog[open]{animation:pop .5s var(--ease)}
 
  <section class="view band" id="v-progetti" data-view="progetti" hidden>
   <div class="wrap">
-   <div class="g ptop sh"><div><span class="pill sg" id="plKick">Progetti</span><h1 id="plTitle" style="margin-top:16px">Progetti</h1><p class="lead" id="plDesc" style="margin-top:14px"></p></div></div>
-   <div class="pgrid" id="grid" style="margin-top:clamp(20px,2.4vw,32px)"></div>
+   <div class="pin pst0"><p class="pil">Cosa faccio:</p><h1 class="big">Oggetti da usare, identità da ricordare, spazi da vivere.</h1></div>
+   <div class="sh pls"><div><h2 id="plTitle">Progetti</h2><p class="lead" id="plDesc" hidden></p></div><a class="more" href="#contatti">Contatti <span aria-hidden="true">↗</span></a></div>
+   <div class="pgrid" id="grid"></div>
   </div>
  </section>
 
@@ -432,9 +438,9 @@ function renderHome(){
 /* ---------- progetti ---------- */
 function renderList(area){
  const a=areaOf(area),list=projs(a?a.id:'all');
- $('#plKick').hidden=area==='fuori-brief';$('#plKick').style.display=area==='fuori-brief'?'none':'';$('#plTitle').style.marginTop=area==='fuori-brief'?'0':'16px';
+ 
   $('#plTitle').textContent=a?a.name:'Progetti';
- $('#plDesc').textContent=a?a.desc:'';$('#plDesc').hidden=!a;if(!a){$('#plKick').style.display='none';$('#plTitle').style.marginTop='0'}
+ $('#plDesc').textContent=a?a.desc:'';$('#plDesc').hidden=!a;
  $('#grid').innerHTML=list.length?list.map(pcTile).join(''):`<div class="empty">Nuovi progetti in arrivo in questa sezione.</div>`;
 }
 let curImgs=[];
