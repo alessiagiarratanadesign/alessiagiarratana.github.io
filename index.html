@@ -41,8 +41,6 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .g::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;opacity:0;transition:opacity .5s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.75),rgba(255,255,255,.18) 40%,transparent 70%);mix-blend-mode:soft-light}
 .g::before{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;z-index:2;opacity:0;transition:opacity .5s;padding:1px;background:radial-gradient(180px circle at var(--mx,50%) var(--my,0%),#fff,transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 @media(hover:hover){.g:hover::after,.g:hover::before{opacity:1}a.g:hover,.lift:hover{transform:translateY(-6px);box-shadow:inset 0 1px 0 #fff,0 34px 70px -30px rgba(60,50,40,.5)}}
-.dk{background:linear-gradient(135deg,rgba(29,29,27,.88),rgba(29,29,27,.74));color:#f4f3ef;border-color:rgba(255,255,255,.14)}
-.dk .lead{color:rgba(244,243,239,.7)}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:42px;padding:0 20px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:#f4f3ef;font-weight:400;font-size:13.5px;text-decoration:none;transition:transform .4s var(--ease),background .3s,color .3s}
 .btn:hover{transform:translateY(-2px)}
@@ -192,8 +190,6 @@ form.cf{display:grid;gap:14px}
 label{display:grid;gap:6px;font-size:12.5px;font-weight:400;letter-spacing:.02em}
 input,select,textarea{font-size:16px;font-weight:300;min-height:44px;padding:10px 14px;border-radius:14px;border:1px solid var(--gb);background:rgba(255,255,255,.75);color:var(--ink);width:100%}
 textarea{min-height:120px;resize:vertical}
-.dk input,.dk textarea{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.18);color:#f4f3ef}
-.dk input::placeholder,.dk textarea::placeholder{color:rgba(244,243,239,.45)}
 .cf .btn{background:var(--acc);border-color:var(--acc);color:#fff;justify-self:start}
 .sent{font-size:13.5px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.12)}
 .sent[hidden]{display:none}
@@ -375,7 +371,7 @@ dialog[open]{animation:pop .5s var(--ease)}
   </div>
 
   <div class="band" id="scrivimi">
-   <div class="wrap g dk cg">
+   <div class="wrap g cg">
     <div><span class="pill sg">Scrivimi</span><h2 style="margin-top:16px">Hai un progetto in mente?</h2><p class="lead" style="margin-top:16px">Raccontami il tuo spazio, un'idea o una collaborazione: lasciami un messaggio con i tuoi recapiti e ti rispondo al più presto.</p><a class="mail" data-mail href="#"></a></div>
     <div data-form="a"></div>
    </div>
@@ -413,7 +409,7 @@ dialog[open]{animation:pop .5s var(--ease)}
  <section class="view band" id="v-progetto" data-view="progetto" hidden><div class="wrap" id="pd"></div></section>
 
  <section class="view band" id="v-contatti" data-view="contatti" hidden>
-  <div class="wrap g dk cg">
+  <div class="wrap g cg">
    <div><h1>Parliamo del tuo progetto</h1><p class="lead" style="margin-top:16px">Raccontami il tuo spazio, un'idea o una collaborazione: lasciami un messaggio e ti rispondo al più presto.</p></div>
    <div id="contatti-modulo" data-form="c"></div>
   </div>
