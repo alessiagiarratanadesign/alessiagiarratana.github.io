@@ -324,17 +324,6 @@ dialog[open]{animation:pop .5s var(--ease)}
    </div>
   </div>
 
-  <div class="band" id="competenze">
-   <div class="sk g">
-    <h2>Competenze</h2>
-    <div class="skg">
-     <div><h4>Software</h4><div class="swi" id="soft"></div></div>
-     <div><h4>Soft skill</h4><div class="chips lt" id="skills"></div></div>
-     <div><h4>Lingue</h4><div class="lang" id="langs"></div></div>
-    </div>
-   </div>
-  </div>
-
   <div class="band" id="scrivimi">
    <div class="wrap g dk cg">
     <div><span class="pill sg">Scrivimi</span><h2 style="margin-top:16px">Hai un progetto in mente?</h2><p class="lead" style="margin-top:16px">Raccontami il tuo spazio, un'idea o una collaborazione: lasciami un messaggio con i tuoi recapiti e ti rispondo al più presto.</p><a class="mail" data-mail href="#"></a></div>
@@ -351,6 +340,16 @@ dialog[open]{animation:pop .5s var(--ease)}
      <p>Nei miei progetti cerco un'estetica calda e materica: legno, pietra, fibre naturali e luce diventano il racconto di chi vive lo spazio. Dalla casa privata al B&amp;B, fino all'allestimento di mostre e scenografie, seguo il progetto dal concept e dal moodboard fino alle piante e ai render.</p>
     </div>
    </div>
+  <div id="competenze" style="margin-top:clamp(48px,7vw,104px)">
+   <div class="sk g">
+    <h2>Competenze</h2>
+    <div class="skg">
+     <div><h4>Software</h4><div class="swi" id="soft"></div></div>
+     <div><h4>Soft skill</h4><div class="chips lt" id="skills"></div></div>
+     <div><h4>Lingue</h4><div class="lang" id="langs"></div></div>
+    </div>
+   </div>
+  </div>
  </section>
 
  <section class="view band" id="v-progetti" data-view="progetti" hidden>
@@ -419,14 +418,14 @@ function updateNav(){
 const ICO=['<path d="M18 4h12v14h14v12H30v14H18V30H4V18h14z"/>','<path fill-rule="evenodd" d="M16 4h16l12 12v16L32 44H16L4 32V16zm4 10-6 6v8l6 6h8l6-6v-8l-6-6z"/>','<path d="m8 4 16 14L40 4l4 4-14 16 14 16-4 4-16-14L8 44l-4-4 14-16L4 8z"/>','<path d="M24 4a20 20 0 1 0 0 40 20 20 0 0 0 0-40zm0 10a10 10 0 1 1 0 20 10 10 0 0 1 0-20z"/>'];
 function renderAbout(){
  $('#pic').innerHTML=(okSrc(S.portrait)?`<img src="${esc(S.portrait)}" alt="Alessia Giarratana mentre cammina, in movimento">`:'');
-}
-function renderHome(){
- $('#strip').innerHTML=S.projects.slice(0,4).map(p=>`<a class="pc" href="#progetto-${esc(p.id)}" aria-label="${esc(p.title)}, ${esc(catOf(p))}">${p.thumb&&okSrc(p.thumb)?`<img src="${esc(p.thumb)}" alt="${esc(p.title)}" loading="lazy">`:imgTag(p)}<div class="ov"><b>${esc(p.title)}</b><span>${esc(catOf(p))}<i aria-hidden="true">↗</i></span></div></a>`).join('');
- $('#slides').innerHTML=(S.heroImgs||[]).filter(okSrc).map((s,i)=>`<img src="${esc(s)}" alt=""${i?' loading="lazy"':' class="on"'}>`).join('');
  const SWI={'autocad':'autocad','3ds max':'3dsmax','rhino':'rhino','illustrator':'illustrator','photoshop':'photoshop','indesign':'indesign','premiere':'premiere','procreate':'procreate','canva':'canva'},SWT={'blender':'Bl','homestyler':'Hs'};
  $('#soft').innerHTML=S.software.map(s=>{const k=String(s).toLowerCase(),f=SWI[k];return `<span data-n="${esc(s)}">${f?`<img src="img/sw/${f}.png" alt="${esc(s)}" loading="lazy">`:`<b role="img" aria-label="${esc(s)}">${esc(SWT[k]||String(s).slice(0,2))}</b>`}</span>`}).join('');
  $('#skills').innerHTML=S.skills.map(s=>`<span>${esc(s)}</span>`).join('');
  $('#langs').innerHTML=S.langs.map(([l,lv,n])=>`<div><span>${esc(l)}</span><i><b style="width:${Math.max(0,Math.min(100,+n||0))}%"></b></i><small>${esc(lv)}</small></div>`).join('');
+}
+function renderHome(){
+ $('#strip').innerHTML=S.projects.slice(0,4).map(p=>`<a class="pc" href="#progetto-${esc(p.id)}" aria-label="${esc(p.title)}, ${esc(catOf(p))}">${p.thumb&&okSrc(p.thumb)?`<img src="${esc(p.thumb)}" alt="${esc(p.title)}" loading="lazy">`:imgTag(p)}<div class="ov"><b>${esc(p.title)}</b><span>${esc(catOf(p))}<i aria-hidden="true">↗</i></span></div></a>`).join('');
+ $('#slides').innerHTML=(S.heroImgs||[]).filter(okSrc).map((s,i)=>`<img src="${esc(s)}" alt=""${i?' loading="lazy"':' class="on"'}>`).join('');
 }
 
 /* ---------- progetti ---------- */
